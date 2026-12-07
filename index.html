@@ -11,11 +11,10 @@
 :root{
   --bg:#f4f2ee; --card:#ffffff; --ink:#1c1b1a; --muted:#6b6863; --line:#e6e2db;
   --t1:#0f6b5c; --t2:#2f5fa8; --t3:#8a6d3b; --tc:#7a4fa3; --tl:#7c7c7c;
-  --yes:#1f8a4c; --yes-bg:#e5f4eb; --no:#c63b32; --no-bg:#fbe9e7;
-  --chip:#efece6;
+  --yes:#1f8a4c; --yes-bg:#e5f4eb; --no:#c63b32; --no-bg:#fbe9e7; --chip:#efece6; --soft:#f8f6f2;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#151514;--card:#1f1e1d;--ink:#f1efeb;--muted:#a19d96;--line:#33312e;--chip:#2a2927;--yes-bg:#173424;--no-bg:#3a1c19}
+  :root{--bg:#151514;--card:#1f1e1d;--ink:#f1efeb;--muted:#a19d96;--line:#33312e;--chip:#2a2927;--yes-bg:#173424;--no-bg:#3a1c19;--soft:#252422}
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
@@ -31,43 +30,52 @@ h1{font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:-.3px}
 .f.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{margin-left:auto;font-size:13px;color:var(--muted)}
 main{max-width:1240px;margin:0 auto;padding:16px 16px 120px}
-.tier{margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
-.tier h2{margin:0;font-size:18px;font-weight:800}
+.tier{margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tier h2{margin:0;font-size:19px;font-weight:800}
 .tier span{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease, opacity .2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--tc0);border-radius:18px;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease,opacity .2s}
 .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
 .card.no{opacity:.45}
-.card.yes{outline:3px solid var(--yes)}
-.ph{position:relative;height:230px;background:var(--chip);overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
-.ph .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#fff}
-.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.72),transparent)}
-.ph .nm{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;color:#fff}
-.ph .nm h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.2px}
-.ph .nm div{font-size:12.5px;opacity:.92;margin-top:2px}
-.rank{position:absolute;top:12px;left:12px;z-index:1;color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
-.body{padding:14px 16px 6px;flex:1}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.chip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--chip)}
+.card.yes{box-shadow:0 0 0 3px var(--yes)}
+.top{display:flex;gap:16px;padding:18px 18px 10px;align-items:flex-start}
+.fig{flex:0 0 118px;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:12px;border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.18);transform:rotate(-2.5deg);background:var(--tc0)}
+.card:nth-child(even) .fig{transform:rotate(2deg)}
+.fig img{position:absolute;max-width:none;display:block}
+.fig .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff}
+.id{flex:1;min-width:0;padding-top:2px}
+.rank{display:inline-block;color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--tc0);margin-bottom:6px}
+.id h3{margin:0 0 3px;font-size:20px;font-weight:800;letter-spacing:-.2px;line-height:1.15}
+.id .role{font-size:12.5px;color:var(--muted);line-height:1.35}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--chip);line-height:1.3}
 .chip.ra{background:#dfeaf8;color:#21497f}
 .chip.ta{background:#efe3f7;color:#5b2f80}
 @media (prefers-color-scheme: dark){.chip.ra{background:#1f3048;color:#bcd3f2}.chip.ta{background:#352543;color:#dcc4ef}}
-.fit{font-size:14px;line-height:1.45;font-weight:600;margin:0 0 10px}
-ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink)}
-li{margin-bottom:3px}
-.more{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
-.more a{color:inherit}
-.mail{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:13px;flex-wrap:wrap}
+.areas{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 4px}
+.area{font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}
+.body{padding:6px 18px 4px;flex:1}
+h4{margin:14px 0 5px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.why{font-size:14px;line-height:1.5;margin:0}
+.aw{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.aw li{font-size:13px;line-height:1.4;padding:8px 10px;border-radius:10px;background:var(--soft)}
+.aw li b{display:block;font-weight:700}
+.aw li span{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.foryou{font-size:13.5px;line-height:1.5;margin:0;padding:10px 12px;border-left:3px solid var(--tc0);background:var(--soft);border-radius:0 10px 10px 0}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--muted)}
+details ul{margin:8px 0 0;padding-left:18px;line-height:1.5}
+details p{margin:8px 0 0;color:var(--muted);line-height:1.5}
+.mail{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:13px;flex-wrap:wrap}
 .mail code{background:var(--chip);padding:4px 8px;border-radius:8px;font-size:12.5px;word-break:break-all}
-.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 9px;font:600 12px Inter,sans-serif;cursor:pointer}
-.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 16px}
+.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 9px;font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 18px 16px}
 .vote button{border:0;border-radius:12px;padding:11px;font:700 14px Inter,sans-serif;cursor:pointer}
 .b-yes{background:var(--yes-bg);color:var(--yes)}
 .b-no{background:var(--no-bg);color:var(--no)}
 .card.yes .b-yes{background:var(--yes);color:#fff}
 .card.no .b-no{background:var(--no);color:#fff}
-.write{display:none;margin:0 16px 16px;text-align:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:11px;font:700 14px Inter,sans-serif;text-decoration:none}
+.write{display:none;margin:0 18px 16px;text-align:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:11px;font:700 14px Inter,sans-serif;text-decoration:none}
 .card.yes .write{display:block}
 .tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
 .tray.show{display:block}
@@ -78,13 +86,15 @@ li{margin-bottom:3px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media (max-width:560px){
+  .grid{grid-template-columns:1fr}
   .f{padding:6px 10px;font-size:12px}
   .count{display:none}
   .tray-in{flex-wrap:nowrap;gap:8px}
   .tray .names{display:none}
   .tray button{padding:9px 11px;font-size:12.5px}
   .tray b{flex:1}
-  .ph{height:250px}
+  .fig{flex-basis:108px}
+  .id h3{font-size:19px}
 }
 footer{max-width:1240px;margin:0 auto;padding:0 16px 140px;font-size:12px;color:var(--muted);line-height:1.5}
 </style>
@@ -92,7 +102,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 16px 140px;font-size:12px;color:
 <body>
 <header>
   <h1>Bocconi RA / TA shortlist</h1>
-  <div class="sub">Professors you could assist as a research assistant (RA) or teaching assistant (TA), ranked by fit with macro and international finance. Mark Yes or No on each card; your choices stay on this device. Yes opens a ready email draft.</div>
+  <div class="sub">Professors you could assist as a research assistant (RA) or teaching assistant (TA), ranked by fit with macro and international finance. Each card says why the person is strong, what their recognitions mean and what it would mean for you. Mark Yes or No; choices stay on this device. Yes opens a ready email draft.</div>
   <div class="routes">
     <div class="route"><b>IGIER RA database</b>Email igier@unibocconi.it, subject "Name Surname - application for RAship", English CV attached. IGIER forwards it to its fellows.</div>
     <div class="route"><b>Visiting Students Initiative</b>IGIER-BIDSA call for first-year ESS students. The 2026 call ran from January to 19 February; the 2027 call is not out yet.</div>
@@ -146,178 +156,317 @@ const PH={
 "michela-braga":"https://www.unibocconi.it/sites/default/files/media/images/Foto_0.jpg",
 "anna-gibert-rivas":"https://www.unibocconi.it/sites/default/files/media/images/Gibert-Riva-570.jpg"
 };
+const CROP={"anna-gibert-rivas":[133.3,-15.0,0.0],
+"antonella-mori":[104.5,0.0,-17.5],
+"antonella-trigari":[133.3,-18.7,0.0],
+"basile-grassi":[133.3,-24.2,0.0],
+"carlo-ambrogio-favero":[138.8,-23.8,0.0],
+"dmytro-sergeyev":[110.3,-4.4,0.0],
+"donato-masciandaro":[122.0,-13.9,0.0],
+"elena-carletti":[150.1,-15.7,-2.4],
+"elisa-borghi":[133.3,-19.7,0.0],
+"francesco-giavazzi":[133.3,-16.7,0.0],
+"gabriele-natale-deana":[168.3,-25.5,0.0],
+"gianmarco-ottaviano":[133.3,-18.2,0.0],
+"giuseppe-ferraguto":[129.3,-12.6,-2.1],
+"guido-tabellini":[318.9,-72.6,-29.5],
+"jerome-frans-adda":[133.3,-14.0,0.0],
+"josefina-cenzon":[250.2,-69.6,0.0],
+"laura-zanetti":[141.3,-27.5,-15.3],
+"luca-sala":[133.3,-16.9,0.0],
+"lucia-spotorno":[191.9,-51.7,-9.6],
+"luigi-iovino":[138.8,-20.3,0.0],
+"marco-bonetti":[133.3,-11.7,0.0],
+"marco-maffezzoli":[133.3,-19.1,0.0],
+"mariano-massimiliano-croce":[190.3,-51.1,-8.8],
+"marta-prato":[102.6,-2.6,0.0],
+"martin-gunter-kornejew":[132.3,-15.9,0.0],
+"massimiliano-marcellino":[133.3,-19.8,0.0],
+"massimo-guidolin":[163.1,-24.5,0.0],
+"michela-braga":[100.0,0.0,-16.3],
+"nicola-gennaioli":[133.3,-16.3,0.0],
+"nicola-limodio":[146.2,-18.2,0.0],
+"nicola-pavoni":[232.1,-79.0,-12.5],
+"roberto-perotti":[136.3,-17.0,-18.7],
+"tommaso-monacelli":[133.3,-33.3,0.0]};
 
-const TIERS={
- 1:{name:"Tier 1",desc:"Closest to your field and realistic to reach",color:"var(--t1)"},
- 2:{name:"Tier 2",desc:"Good options, less central to your field",color:"var(--t2)"},
- 3:{name:"Tier 3",desc:"Possible, but far from your field or hard to reach",color:"var(--t3)"},
- c:{name:"Core courses",desc:"TA only, on courses you have taken or are taking",color:"var(--tc)"},
- l:{name:"Macro lecturers",desc:"Teach BSc macroeconomics classes; teaching rather than research",color:"var(--tl)"}
+// Award explanations (what each recognition means)
+const G={
+ top5:"AER, Econometrica, JPE, QJE and REStud are the five most selective journals in economics; one paper there is a career milestone.",
+ ercS:"EU grant for young research leaders (2–7 years after the PhD), up to €1.5m; among the most competitive grants in Europe. Funds a research team, often including assistants.",
+ ercC:"EU grant for researchers 7–12 years after the PhD, up to €2m. Funds a research team, often including assistants.",
+ ercA:"The EU's top grant for established research leaders, up to €2.5m.",
+ es:"Elected by the existing fellows; one of the highest honours in economics.",
+ esP:"Elected head of the world's main academic society of economists.",
+ eea:"Elected fellow of the European Economic Association, for a major contribution to economics.",
+ cepr:"CEPR is Europe's main network of research economists; fellows are selected.",
+ nber:"NBER is the main US research network in economics; research associates are selected senior economists.",
+ duis:"The ECB invites leading academic economists to spend time doing research inside the central bank.",
+ lamf:"ECB research fellowship for young economists working on European financial markets.",
+ editor:"An editor decides which papers the journal publishes: a sign of standing in the field.",
+ nberMA:"Invited NBER volume: papers are commissioned from leading macroeconomists.",
+ imf:"Worked inside the IMF on its flagship global forecast report.",
+ yj:"Given every two years to a European economist under 45; often called the European equivalent of the John Bates Clark Medal.",
+ bbva:"One of the largest international prizes in economics (BBVA Foundation).",
+ eeaY:"Prize for the best paper by a young economist at the EEA annual congress.",
+ teach:"Bocconi's internal award for teaching quality.",
+ research:"Bocconi's internal award for research output."
 };
 
-// course: name of the course to mention in the email, if any
 const P=[
+// ---------------- TIER 1
 {s:"tommaso-monacelli",n:"Tommaso Monacelli",sur:"Monacelli",t:1,role:"Full Professor · Economics",e:"tommaso.monacelli@unibocconi.it",ra:1,ta:"International Macroeconomics and Finance (MSc), from 2027-28",course:"International Macroeconomics and Finance",
- fit:"The closest match to your field: exchange rates, capital flows and monetary policy in open economies.",
- c:["Full Professor since 2011; Chair of the Economics Department 2017–2022","Co-editor, Journal of International Economics (since 2022); associate editor, IMF Economic Review","ECB Wim Duisenberg Fellow 2026; past consultant to the IMF (World Economic Outlook, 2007–08) and the ECB (2004–05)","AER 2016 and REStud 2005 with Galí; ERC Starting Grant 2012–2016"],
- m:"Courses 2026-27: 20970 International Macroeconomics and Finance (MSc, 1st sem.); 30459 Macroeconomics and Economic Policy (BSc). Fellow of IGIER and CEPR."},
+ areas:["International macro","Monetary policy","Exchange rates","Open-economy models"],
+ why:"One of the best-known European researchers on monetary policy in open economies: his papers with Jordi Galí on exchange rates are standard reading in graduate courses. Currently edits the main journal of international economics.",
+ aw:[["Co-editor, Journal of International Economics (since 2022)",G.editor],["ECB Wim Duisenberg Fellow 2026",G.duis],["ERC Starting Grant 2012–2016",G.ercS],["AER 2016 and REStud 2005 (with Galí)",G.top5],["IMF consultant, World Economic Outlook (2007–08)",G.imf],["CEPR Research Fellow",G.cepr]],
+ forYou:"The closest match to international macro and finance. RA: write now. TA: his MSc course is in the 1st semester, so the realistic time is 2027-28, after taking it.",
+ c:["Full Professor since 2011; Chair of the Economics Department 2017–2022","Associate editor, IMF Economic Review; past managing co-editor of Economic Policy","ECB consultant 2004–05; visiting researcher at the Riksbank and the Reserve Bank of Australia","Current work: tariffs and monetary policy, energy prices and inflation, banks"],
+ m:"Courses 2026-27: 20970 International Macroeconomics and Finance (MSc, 1st sem.); 30459 Macroeconomics and Economic Policy (BSc)."},
 {s:"carlo-ambrogio-favero",n:"Carlo A. Favero",sur:"Favero",t:1,role:"Full Professor · Economics and Finance",e:"carlo.favero@unibocconi.it",ra:1,ta:"",
- fit:"Bond yields, the term structure and monetary policy. Runs an active research unit at the Baffi Centre (MTCAP).",
- c:["Deutsche Bank Chair in Asset Pricing and Quantitative Finance","Director of IGIER 2000–2010, President 2011–2016; Head of the Finance Department 2013–2019","Council of Experts, Italian Treasury (MEF), since 2017","Hayek Prize 2020 for Austerity (with Alesina and Giavazzi); JME 2006 \"Taylor Rules and the Term Structure\"; JFQA 2023"],
+ areas:["Bond yields","Term structure","Fiscal policy","Applied econometrics"],
+ why:"A leading empirical macro-finance economist in Italy: decades of work on interest rates and bond prices, and the book Austerity with Alesina and Giavazzi, which won the Hayek Prize. Advises the Italian Treasury.",
+ aw:[["Hayek Book Prize 2020 for Austerity (with Alesina and Giavazzi)","Annual prize of the Manhattan Institute (US) for a book on economic policy; $50,000 shared."],["Addington Prize for Measurement 2015","Shared with Alesina and Giavazzi for the paper \"The Output Effect of Fiscal Consolidations\"."],["Council of Experts, Italian Treasury (since 2017)","Advises the Ministry of Economy and Finance on its macro model."],["Deutsche Bank Chair in Asset Pricing and Quantitative Finance","Named chair: a senior position funded by an outside institution."],["CEPR Research Fellow (since 1996)",G.cepr]],
+ forYou:"Bond yields and interest rates are his core topic, and he runs an active research unit at the Baffi Centre (MTCAP) that works with data and code. Best fit for an empirical RA role.",
+ c:["Director of IGIER 2000–2010, President 2011–2016; Head of the Finance Department 2013–2019","Past consultant to the ECB, the European Commission and the World Bank","JME 2006 \"Taylor Rules and the Term Structure\"; JFQA 2010 and 2023","Has supervised more than 200 Master's theses"],
  m:"Courses 2026-27: 30490 Fiscal Macroeconomics (BSc, 2nd sem.); 20630 Introduction to Sport Analytics (MSc)."},
 {s:"dmytro-sergeyev",n:"Dmytro Sergeyev",sur:"Sergeyev",t:1,role:"Associate Professor · Economics",e:"dmytro.sergeyev@unibocconi.it",ra:1,ta:"International and Monetary Economics (BSc, 2nd sem.)",course:"International and Monetary Economics",
- fit:"International finance and macro. His large BSc course is on topics you have already studied, and he is easier to reach than a full professor.",
- c:["Associate Professor since 2022; IGIER since 2013; CEPR Research Affiliate (International Macroeconomics)","ECB Lamfalussy Fellowship 2013; dissertation internship at the New York Fed 2012","Visiting Assistant Professor, UC Berkeley 2017–18","REStud 2023 (with Iovino) and 2024; paper on oil shocks in revise-and-resubmit at the AER"],
+ areas:["International finance","Monetary and fiscal policy","Behavioural macro","Currency unions"],
+ why:"A strong mid-career macroeconomist: two papers in the Review of Economic Studies in two years and a paper under revision at the American Economic Review. Early research stints at the New York Fed and the ECB.",
+ aw:[["REStud 2023 (with Iovino) and REStud 2024",G.top5],["ECB Lamfalussy Fellowship 2013",G.lamf],["CEPR Research Affiliate",G.cepr],["Dissertation internship, Federal Reserve Bank of New York (2012)","Research internship at the New York Fed during the PhD."]],
+ forYou:"His large BSc course is on international and monetary economics, which you have already studied. Associate professor, so easier to reach. The course is in the 2nd semester: write now.",
+ c:["Associate Professor since 2022; at Bocconi since 2013","Visiting Assistant Professor, UC Berkeley 2017–18","AEJ: Macro 2017 (with Nakamura and Steinsson); two JME papers 2021","Revise and resubmit at the AER on how oil shocks propagate"],
  m:"Courses 2026-27: 30054 International and Monetary Economics (BSc, course director); 40981 Reading Group in Economic Policy (PhD)."},
 {s:"giuseppe-ferraguto",n:"Giuseppe Ferraguto",sur:"Ferraguto",t:1,role:"Associate Professor · Economics",e:"giuseppe.ferraguto@unibocconi.it",ra:0,ta:"Economics Mod. 2 – Macroeconomics (BSc, course director)",course:"Economics Module 2 (Macroeconomics)",
- fit:"Directs the BSc macro course you took and coordinates undergraduate macro: the most direct route to a TA role. Not a research contact.",
- c:["Associate Professor since 1992","Bocconi teaching award 2013; Innovation in Teaching Award 2018","Author of the Egea macroeconomics exercise book (7th edition, 2021)","Former director of the Master in Economics (2002–05)"],
+ areas:["Macroeconomics teaching","Business cycles","Growth"],
+ why:"Not a research star: his strength is teaching. He runs undergraduate macroeconomics at Bocconi, has two teaching awards and wrote a macro exercise book now in its 7th edition.",
+ aw:[["Bocconi teaching award 2013",G.teach],["Innovation in Teaching Award 2018","Award for innovative teaching."],["Author of \"Macroeconomia – Esercizi e problemi\" (Egea, 7th ed. 2021)","His macroeconomics exercise book, now in its 7th edition."]],
+ forYou:"Directs the BSc macro course you took and coordinates all undergraduate macro: the most direct route to a TA role. Not a research contact.",
+ c:["Associate Professor since 1992","Former director of the Master in Economics (2002–05)"],
  m:"Courses 2026-27: 30066 Economics Module 2 – Macroeconomics (BSc)."},
 {s:"luigi-iovino",n:"Luigi Iovino",sur:"Iovino",t:1,role:"Associate Professor · Economics · Director, MSc ESS",e:"luigi.iovino@unibocconi.it",ra:1,ta:"",
- fit:"Director of your programme, with an ERC grant running since 2023. Also the right person to ask how RA and TA roles work in ESS.",
- c:["Listed as Program Director of the MSc in Economic and Social Sciences","Coordinator of the ERC Consolidator Grant GEM (expectations and macroeconomics), since 2023","CEPR; IGIER; visiting scholar at the New York Fed 2015–16","AER 2016, JPE 2021, REStud 2023 (with Sergeyev)"],
+ areas:["Expectations","Monetary policy","Fiscal policy","Information frictions"],
+ why:"One of the strongest young macroeconomists at Bocconi: papers in the AER, the JPE and the REStud, and a running ERC Consolidator Grant on how expectations shape the economy.",
+ aw:[["ERC Consolidator Grant GEM (since 2023)",G.ercC],["AER 2016, JPE 2021, REStud 2023",G.top5],["Visiting scholar, Federal Reserve Bank of New York (2015–16)","Research visit at the New York Fed."],["CEPR Research Affiliate",G.cepr]],
+ forYou:"Director of your programme, with an ERC team. Also the right person to ask how RA and TA roles work in ESS.",
+ c:["Listed as Program Director of the MSc in Economic and Social Sciences","Fondation Banque de France grant 2021","Current work: forecasting behaviour, behavioural macro, carbon emissions"],
  m:"Courses 2026-27: 30172 Financial Macroeconomics (BSc); 40213 Macroeconomics 4 (PhD)."},
 {s:"luca-sala",n:"Luca Sala",sur:"Sala",t:1,role:"Associate Professor · Economics",e:"luca.sala@unibocconi.it",ra:1,ta:"Macroeconometrics (MSc), after taking it",course:"Macroeconometrics",
- fit:"Time-series econometrics and monetary policy: the empirical side of macro.",
- c:["Associate Professor since 2010; PhD ECARES (ULB) 2003","IMF consultant (World Economic Outlook, 2008); visiting scholar at Norges Bank and Danmarks Nationalbank","Deputy Director of the Bocconi PhD 2014–2019; fellow of IGIER and Baffi","NBER Macroeconomics Annual 2004 (with Giannone and Reichlin); JME 2009 (with Canova)"],
+ areas:["Time-series econometrics","Monetary policy","Business cycles","DSGE estimation"],
+ why:"A solid empirical macroeconomist with central-bank experience: IMF World Economic Outlook work and research visits at Norges Bank, Danmarks Nationalbank and the ECB.",
+ aw:[["NBER Macroeconomics Annual 2004 (with Giannone and Reichlin)",G.nberMA],["IMF consultant, World Economic Outlook (2008)",G.imf],["AER Excellence in Refereeing Award 2009","Given by the AER to its most careful referees."],["Deputy Director of the Bocconi PhD 2014–2019","Co-ran the doctoral programme."]],
+ forYou:"The empirical side of macro, close to working with yields and time series. RA now; TA of Macroeconometrics after taking it.",
+ c:["Associate Professor since 2010; PhD ECARES (Brussels) 2003","JME 2009 (with Canova) on identification in DSGE models","Fellow of IGIER and the Baffi Centre"],
  m:"Courses 2026-27: 20532 Macroeconometrics (MSc); 20594 Econometrics for Big Data (MSc)."},
 {s:"massimiliano-marcellino",n:"Massimiliano Marcellino",sur:"Marcellino",t:1,role:"Full Professor · Econometrics · Director, Baffi Centre",e:"massimiliano.marcellino@unibocconi.it",ra:1,ta:"Econometrics (ESS, 2nd sem.), after taking it",course:"Econometrics",
- fit:"Your Econometrics professor next semester and the strongest empirical macro profile. Very busy running the Baffi Centre.",
- c:["Director of the Baffi Centre since January 2025","Head of the EUI Economics Department 2009–2011","Advisor to the ECB, Bank of Italy, Bundesbank, BIS, IMF and World Bank (years not stated)","Associate editor, Journal of Business & Economic Statistics; book Applied Economic Forecasting (OUP 2018)"],
+ areas:["Forecasting","Macro-econometrics","Nowcasting","Machine learning"],
+ why:"One of Europe's best-known macro forecasters: about 17,000 citations, early work with Stock and Watson, and advice to the main central banks. Directs the Baffi Centre, Bocconi's research centre on markets, money and regulation.",
+ aw:[["Director of the Baffi Centre (since 2025)","Bocconi's research centre on markets, money and regulation."],["Head of the EUI Economics Department 2009–2011","Led one of Europe's top PhD departments."],["Advisor to the ECB, Bank of Italy, Bundesbank, BIS, IMF and World Bank","Years not stated on his page."],["Associate editor, Journal of Business & Economic Statistics",G.editor],["Book: Applied Economic Forecasting (OUP 2018, with Ghysels)","Standard reference in forecasting."]],
+ forYou:"Your Econometrics professor in the 2nd semester. TA from 2027-28 after the exam; RA possible but he is very busy with the Baffi Centre.",
+ c:["Professor of Econometrics since 2005","Journal of Econometrics (several, incl. 2006 with Stock and Watson); REStat 2018 and 2024","Has supervised over 100 Master's theses"],
  m:"Courses 2026-27: 20203 Econometrics (ESS, compulsory, 2nd sem.); 40272 Econometrics 3 (PhD)."},
 {s:"antonella-trigari",n:"Antonella Trigari",sur:"Trigari",t:1,role:"Full Professor · Economics",e:"antonella.trigari@unibocconi.it",ra:1,ta:"Advanced Macroeconomics (ESS, 2nd sem.), after taking it",course:"Advanced Macroeconomics",
- fit:"Your Advanced Macroeconomics professor. Works on labour markets rather than international finance; CEPR visiting chair in fall 2026.",
- c:["Director of the MSc ESS 2019–2026","Editor-in-Chief, B.E. Journal of Macroeconomics (since 2023)","Bocconi Prize for Excellence in Teaching 2024; European Parliament Monetary Policy Expert Panel 2024–2028","JPE 2009 (with Gertler); AER 2026"],
+ areas:["Labour markets and the cycle","Wages","Monetary policy","DSGE models"],
+ why:"One of the top macroeconomists in Italy: her work with Mark Gertler on wage setting is a reference in macro-labour, and she published in the AER in 2026. Also an award-winning teacher.",
+ aw:[["JPE 2009 (with Gertler), REStud 2020, AER 2026",G.top5],["Fellow of the European Economic Association",G.eea],["Editor-in-Chief, B.E. Journal of Macroeconomics (since 2023)",G.editor],["Bocconi Prize for Excellence in Teaching 2024",G.teach],["European Parliament Monetary Policy Expert Panel 2024–2028","Writes briefings for the Parliament's hearings with the ECB President."]],
+ forYou:"Your Advanced Macroeconomics professor. Labour-market macro rather than international finance; CEPR visiting chair in fall 2026. TA from 2027-28 after a strong exam.",
+ c:["Director of the MSc ESS 2019–2026","Past Bank of England consultant (2009); CEPR-EABCN euro area business cycle dating committee","Spoke at Jackson Hole 2014 and the ECB Sintra Forum 2021"],
  m:"Courses 2026-27: 20285 Advanced Macroeconomics (ESS, compulsory, 2nd sem.)."},
 
+// ---------------- TIER 2
 {s:"martin-gunter-kornejew",n:"Martin Kornejew",sur:"Kornejew",t:2,role:"Assistant Professor · Finance",e:"martin.kornejew@unibocconi.it",ra:1,ta:"",
- fit:"Credit cycles and debt crises using long historical macro-financial data. Early-career professors often need help with data work.",
- c:["Assistant Professor since September 2024; PhD Bonn 2024 (committee incl. Schularick)","Research fellow, Kiel Institute Macro Finance Lab; IGIER and Baffi affiliate","EFA Doctoral Tutorial Best Paper Award 2023","RFS 2022 \"Zombies at Large?\" (with Jordà, Schularick, Taylor); NBER Macroeconomics Annual 2024"],
+ areas:["Credit cycles","Debt crises","Macro-financial history","Corporate debt"],
+ why:"A promising young macro-finance economist from the Schularick school: works with long historical data on credit and crises, already with an RFS paper and an NBER Macroeconomics Annual chapter.",
+ aw:[["NBER Macroeconomics Annual 2024",G.nberMA],["Review of Financial Studies 2022 (with Jordà, Schularick, Taylor)","One of the top three finance journals."],["EFA Doctoral Tutorial Best Paper Award 2023","Best-paper prize at the European Finance Association's PhD workshop."],["Research fellow, Kiel Institute Macro Finance Lab","Macro-finance research group at the Kiel Institute for the World Economy."]],
+ forYou:"Data-heavy macro-finance close to your interests. Early-career professors often need help with data work.",
+ c:["Assistant Professor since September 2024; PhD Bonn 2024","Visiting Chicago Booth 2022 and Columbia Business School 2025","IGIER and Baffi affiliate"],
  m:"Courses 2026-27: 30729 Finance Module 2 – Corporate Finance (BSc)."},
 {s:"basile-grassi",n:"Basile Grassi",sur:"Grassi",t:2,role:"Associate Professor · Economics",e:"basile.grassi@unibocconi.it",ra:1,ta:"Economics Mod. 2 – Macroeconomics (BSc, one class)",course:"Economics Module 2 (Macroeconomics)",
- fit:"Macroeconomics and firm networks; teaches one class of your BSc macro course.",
- c:["PhD Paris School of Economics 2014; postdoc at Nuffield College, Oxford 2014–17","CEPR Research Fellow; IGIER","Louis Forest PhD thesis prize 2015","AER 2019 (with Carvalho); JFE 2024"],
+ areas:["Macroeconomics","Firm dynamics","Production networks","Growth"],
+ why:"A strong macroeconomist on how large firms and supply networks drive the business cycle; his AER paper with Vasco Carvalho is widely cited.",
+ aw:[["AER 2019 (with Carvalho)",G.top5],["CEPR Research Fellow (since 2019)",G.cepr],["Louis Forest PhD thesis prize 2015","Prize for an outstanding Paris doctoral thesis."],["JFE 2024","Top finance journal."]],
+ forYou:"Teaches one class of your BSc macro course: a TA option. RA possible on macro data.",
+ c:["PhD Paris School of Economics 2014; postdoc at Nuffield College, Oxford 2014–17","Visiting at the EUI and Sciences Po (2021–22)"],
  m:"Courses 2026-27: 30066 Macroeconomics (BSc); 40407 Advanced Macroeconomics 2 (PhD)."},
 {s:"massimo-guidolin",n:"Massimo Guidolin",sur:"Guidolin",t:2,role:"Full Professor · Finance",e:"massimo.guidolin@unibocconi.it",ra:1,ta:"",
- fit:"Empirical macro-finance and forecasting; former Federal Reserve economist.",
- c:["Full Professor since 2010; PhD UC San Diego 2000","Senior economist, then vice-president, Federal Reserve Bank of St. Louis","Directs the Baffi ASSET unit; associate editor of journals in financial econometrics and forecasting","Journal of Econometrics 2019; JFQA 2016"],
+ areas:["Empirical asset pricing","Forecasting","Regime-switching models","Empirical macro"],
+ why:"Combines academic work with central-bank experience: he was vice-president at the Federal Reserve Bank of St. Louis before returning to Bocconi.",
+ aw:[["Vice-president, Federal Reserve Bank of St. Louis","Senior research role at a US central bank."],["Associate editor: J. of Financial Econometrics, JEDC, Int. J. of Forecasting",G.editor],["Director, Baffi ASSET unit","Leads a research unit on asset risk management."]],
+ forYou:"Empirical macro-finance and forecasting, a good RA fit if you like data work.",
+ c:["Full Professor since 2010; PhD UC San Diego 2000","Previously University of Virginia and Manchester Business School","Journal of Econometrics 2019; JFQA 2016"],
  m:"Courses 2026-27: Financial Data Science, Investments, Econometrics 2 and others."},
 {s:"mariano-massimiliano-croce",n:"Mariano M. Croce",sur:"Croce",t:2,role:"Full Professor · Finance · Director, PhD Econ & Finance",e:"mariano.croce@unibocconi.it",ra:1,ta:"",
- fit:"International asset pricing and macro-finance.",
- c:["Full Professor since 2018; PhD NYU 2007","UNC Kenan-Flagler 2007–2018","CEPR Research Fellow; editor, Economics Letters; AER editorial board","AER 2018; Journal of Finance 2013 (international asset pricing)"],
+ areas:["International asset pricing","Macro-finance","Growth and risk"],
+ why:"A top macro-finance researcher trained at NYU with Thomas Sargent; papers in the AER and the Journal of Finance on international asset prices, and an editor role.",
+ aw:[["AER 2018",G.top5],["Journal of Finance 2013","Top finance journal."],["Editor, Economics Letters; AER editorial board",G.editor],["CEPR Research Fellow",G.cepr]],
+ forYou:"International asset pricing is close to your interests, but his work is very model-based.",
+ c:["Full Professor since 2018; PhD NYU 2007","UNC Kenan-Flagler 2007–2018","Directs the Bocconi PhD in Economics and Finance"],
  m:"Courses 2026-27: Finance 3, Empirical Methods for Finance, Capital Markets and others."},
 {s:"nicola-limodio",n:"Nicola Limodio",sur:"Limodio",t:2,role:"Associate Professor · Finance",e:"nicola.limodio@unibocconi.it",ra:1,ta:"",
- fit:"Finance and development, with an ERC grant. The only professor here whose CV lists former RAs and pre-docs.",
- c:["Associate Professor since 2024; PhD LSE 2017","ERC Starting Grant 2023 (FINDEV)","CEPR Research Affiliate; J-PAL invited researcher","Econometrica 2022; REStud 2022"],
+ areas:["Finance and development","Banking","Long-term finance"],
+ why:"A fast-rising researcher: Econometrica and REStud papers in the same year and an ERC Starting Grant.",
+ aw:[["ERC Starting Grant 2023 (FINDEV)",G.ercS],["Econometrica 2022 and REStud 2022",G.top5],["CEPR Research Affiliate",G.cepr],["J-PAL invited researcher","Member of the MIT-based network for field experiments."]],
+ forYou:"The only professor here whose CV lists former RAs and pre-docs, who went on to PhDs at Chicago Booth and Kellogg. Topic: development finance, not macro.",
+ c:["Associate Professor since 2024; PhD LSE 2017","Visiting Princeton (2018) and Chicago Booth"],
  m:"Courses 2026-27: Financial Markets and Institutions (BSc), Finance and Development (MSc)."},
 {s:"donato-masciandaro",n:"Donato Masciandaro",sur:"Masciandaro",t:2,role:"Full Professor · Economics",e:"donato.masciandaro@unibocconi.it",ra:1,ta:"",
- fit:"Central banks and monetary institutions: the policy side.",
- c:["Chair in Economics of Financial Regulation","Director of the Baffi Centre 2018–2024; now Honorary President and head of the MONETA unit","President of SUERF since 2024; economic counsellor at the Italian Treasury","Grilli–Masciandaro–Tabellini central bank independence index (Economic Policy 1991)"],
+ areas:["Central banking","Financial regulation","Monetary institutions"],
+ why:"Co-author of the Grilli–Masciandaro–Tabellini index (1991), one of the standard measures of central-bank independence. Very active in policy circles.",
+ aw:[["President of SUERF (since 2024)","European forum of central bankers, academics and market economists."],["Director of the Baffi Centre 2018–2024","Ran Bocconi's centre on markets, money and regulation."],["Economic counsellor, Italian Treasury","Policy role at the Ministry of Economy and Finance."],["Associate editor, Journal of Financial Stability",G.editor]],
+ forYou:"The policy side of central banking. Less empirical than your own work.",
+ c:["Chair in Economics of Financial Regulation","IMF visiting scholar 2007 and 2009–10; Banco de España and De Nederlandsche Bank","Columnist for Il Sole 24 Ore"],
  m:"Courses 2026-27: 20841 Monetary Policy and Financial Regulation (MSc, 2nd sem.)."},
 {s:"josefina-cenzon",n:"Josefina Cenzon",sur:"Cenzon",t:2,role:"Assistant Professor · Finance",e:"josefina.cenzon@unibocconi.it",ra:1,ta:"Financial Markets and Institutions (BSc)",course:"Financial Markets and Institutions",
- fit:"Inflation expectations and household finance; early-career.",
- c:["Assistant Professor since 2024; PhD Pompeu Fabra 2024","UniCredit Foundation Fellow; IGIER affiliate","JME 2024 (mortgage choice and inflation experiences)"],
+ areas:["Inflation expectations","Household finance","Behavioural macro"],
+ why:"A young researcher with a JME paper from her PhD and a job-market paper under revision at the QJE.",
+ aw:[["JME 2024","Top field journal in macroeconomics."],["UniCredit Foundation Fellow","Research fellowship for young economists."]],
+ forYou:"TA on the BSc Financial Markets and Institutions course; early-career, so more open to new assistants.",
+ c:["Assistant Professor since 2024; PhD Pompeu Fabra 2024","IGIER affiliate"],
  m:"Courses 2026-27: 30728 Finance Module 1 – Financial Markets and Institutions (BSc)."},
 {s:"roberto-perotti",n:"Roberto Perotti",sur:"Perotti",t:2,role:"Full Professor · Economics",e:"roberto.perotti@unibocconi.it",ra:0,ta:"Monetary Policy (MSc, 1st sem.), after taking it",course:"Monetary Policy",
- fit:"His MSc course covers the yield curve, QE and TARGET balances.",
- c:["Full Professor since 2005","Director of IGIER 2006–2008","Other recognitions not checked"],
+ areas:["Fiscal policy","Monetary policy","Macroeconometrics"],
+ why:"Known for empirical work on fiscal policy. Former director of IGIER. Other recognitions not checked.",
+ aw:[["Director of IGIER 2006–2008","Led Bocconi's main economics research institute."]],
+ forYou:"His MSc course covers the yield curve, QE and TARGET balances. TA after taking it.",
+ c:["Full Professor since 2005"],
  m:"Courses 2026-27: 20297 Monetary Policy (MSc, 1st sem.)."},
 {s:"marco-maffezzoli",n:"Marco Maffezzoli",sur:"Maffezzoli",t:2,role:"Associate Professor · Economics",e:"marco.maffezzoli@unibocconi.it",ra:0,ta:"BSc macro courses",course:"Monetary Theory and Policy",
- fit:"Runs several large BSc macro courses; thesis officer of the department.",
- c:["Associate Professor since 2004","Fellow of IGIER and Baffi","DSGE and open-economy models; Review of Economic Dynamics, Economic Journal 2007"],
+ areas:["DSGE models","Computational methods","Open-economy macro"],
+ why:"A specialist in computational macro models; publishes mainly in the Review of Economic Dynamics.",
+ aw:[["Thesis officer of the Economics Department","Handles thesis matters for the department."]],
+ forYou:"Runs several large BSc macro courses: a realistic TA option.",
+ c:["Associate Professor since 2004","Fellow of IGIER and the Baffi Centre","Economic Journal 2007"],
  m:"Courses 2026-27: 30159 Monetary Theory and Policy (BSc); 30453 Foundations of Economics – Macro (BSc)."},
 {s:"nicola-pavoni",n:"Nicola Pavoni",sur:"Pavoni",t:2,role:"Full Professor · Economics",e:"nicola.pavoni@unibocconi.it",ra:1,ta:"",
- fit:"Macro of consumption and taxation; less international.",
- c:["Full Professor since 2010; previously UCL 2000–2010","ERC Starting Grant 2008–11; EEA Young Economist Award 2002","Co-editor, JEEA 2018–2025; Director of the Bocconi PhD 2013–19","Econometrica 2011; AER 2020"],
+ areas:["Consumption","Optimal taxation","Public economics","Macro theory"],
+ why:"A strong theorist with papers in Econometrica and the AER, an ERC grant and seven years as co-editor of a top European journal.",
+ aw:[["Econometrica 2011, AER 2020",G.top5],["ERC Starting Grant 2008–2011",G.ercS],["EEA Young Economist Award 2002",G.eeaY],["Co-editor, JEEA 2018–2025",G.editor]],
+ forYou:"Macro of consumption and taxation; less international.",
+ c:["Full Professor since 2010; previously UCL 2000–2010","Director of the Bocconi PhD 2013–2019"],
  m:""},
 {s:"marta-prato",n:"Marta Prato",sur:"Prato",t:2,role:"Assistant Professor · Economics",e:"marta.prato@unibocconi.it",ra:1,ta:"",
- fit:"Growth, innovation and migration. Did her BSc and MSc at Bocconi and was an RA here herself.",
- c:["Assistant Professor since 2023; PhD Chicago 2022; Cowles postdoc at Yale","CEPR Research Affiliate; IGIER","EEA-UniCredit Best Job Market Paper 2021","QJE 2025; JPE 2026"],
+ areas:["Growth","Innovation","Migration of talent"],
+ why:"One of the strongest young economists at Bocconi: QJE and JPE papers within a few years of her Chicago PhD.",
+ aw:[["QJE 2025, JPE 2026",G.top5],["EEA-UniCredit Best Job Market Paper 2021","Prize for the best paper among that year's European PhD job-market candidates."],["CEPR Research Affiliate",G.cepr]],
+ forYou:"Bocconi BSc and MSc graduate who was an RA here herself: likely open to students. Topic: growth and innovation.",
+ c:["Assistant Professor since 2023; PhD Chicago 2022; Cowles postdoc at Yale","Visiting fellow at SIEPR, Stanford 2025–26"],
  m:"Courses 2026-27: 21110 Innovation, Inequality and Growth (MSc)."},
 
+// ---------------- TIER 3
 {s:"gianmarco-ottaviano",n:"Gianmarco Ottaviano",sur:"Ottaviano",t:3,role:"Full Professor · Economics",e:"gianmarco.ottaviano@unibocconi.it",ra:1,ta:"",
- fit:"International trade rather than finance.",
- c:["Achille and Giulia Boroli Chair in European Studies; LSE 2011–2018","ERC Advanced Grant; co-editor, Journal of International Economics (since 2024)","REStud 2008 (with Melitz); AER 2013"],
+ areas:["International trade","Economic geography","Immigration"],
+ why:"A leading trade economist: his REStud paper with Marc Melitz is a classic, and he co-edits the Journal of International Economics.",
+ aw:[["ERC Advanced Grant",G.ercA],["REStud 2008 (with Melitz), AER 2013",G.top5],["Co-editor, Journal of International Economics (since 2024)",G.editor],["Member of Academia Europaea","Elected European academy of sciences."]],
+ forYou:"Trade rather than finance.",
+ c:["Boroli Chair in European Studies; LSE 2011–2018"],
  m:"Courses 2026-27: 30468 International Economics and Finance (BSc)."},
 {s:"nicola-gennaioli",n:"Nicola Gennaioli",sur:"Gennaioli",t:3,role:"Full Professor · Finance",e:"nicola.gennaioli@unibocconi.it",ra:1,ta:"Financial Markets and Institutions (BSc, course director)",course:"Financial Markets and Institutions",
- fit:"Behavioural finance and crises; one of the strongest researchers at Bocconi, outside your department.",
- c:["ERC Advanced Grant; Fellow of the Econometric Society","Managing Editor, REStud 2015–2021","Journal of Finance 2014; book A Crisis of Beliefs"],
+ areas:["Behavioural finance","Financial crises","Sovereign debt"],
+ why:"One of the strongest researchers at Bocconi: three ERC grants, Fellow of the Econometric Society, several QJE papers.",
+ aw:[["ERC Advanced Grant",G.ercA],["Fellow of the Econometric Society",G.es],["Managing Editor, REStud 2015–2021",G.editor]],
+ forYou:"Outside your department; his topic is behavioural finance.",
+ c:["Full Professor of Finance since 2012","Journal of Finance 2014; book A Crisis of Beliefs"],
  m:"Courses 2026-27: 30728 Financial Markets and Institutions (BSc); 21047 Behavioral Economics and Finance (MSc)."},
 {s:"elena-carletti",n:"Elena Carletti",sur:"Carletti",t:3,role:"Full Professor · Finance · Dean for Research",e:"elena.carletti@unibocconi.it",ra:1,ta:"",
- fit:"Banking and financial regulation.",
- c:["Full Professor since 2013; previously EUI 2008–13","ESRB Advisory Scientific Committee 2015–23; Bundesbank Research Professor","President of the European Finance Association 2022"],
+ areas:["Banking","Financial regulation","Financial stability"],
+ why:"A leading banking economist with top policy roles in European financial stability.",
+ aw:[["President of the European Finance Association 2022","Elected head of Europe's main finance society."],["ESRB Advisory Scientific Committee 2015–2023","Advised the EU's systemic risk board."],["Bundesbank Research Professor","Research chair at the German central bank."]],
+ forYou:"Banking and regulation, not macro.",
+ c:["Full Professor since 2013; previously EUI 2008–2013"],
  m:""},
 {s:"jerome-frans-adda",n:"Jérôme Adda",sur:"Adda",t:3,role:"Full Professor · Economics",e:"jerome.adda@unibocconi.it",ra:1,ta:"",
- fit:"Labour and health economics; macro is secondary.",
- c:["Professor at Bocconi since 2014; previously UCL 1998–2014","Fellow of the Econometric Society 2025","JPE 2017; QJE 2016"],
+ areas:["Labour economics","Health","Structural econometrics"],
+ why:"A top labour economist, Fellow of the Econometric Society since 2025.",
+ aw:[["Fellow of the Econometric Society 2025",G.es],["JPE 2017, QJE 2016",G.top5],["Joint Managing Editor, REStud",G.editor]],
+ forYou:"Labour and health; macro is secondary.",
+ c:["Professor at Bocconi since 2014; previously UCL 1998–2014"],
  m:""},
 {s:"guido-tabellini",n:"Guido Tabellini",sur:"Tabellini",t:3,role:"Distinguished Professor · Economics",e:"guido.tabellini@unibocconi.it",ra:1,ta:"",
- fit:"Political economy; unlikely to take a first-year MSc student.",
- c:["Rector of Bocconi 2008–2012","President of the Econometric Society 2022 and of the EEA 2007","ERC Advanced Grant; BBVA Frontiers of Knowledge Award 2022"],
+ areas:["Political economics","Institutions","Culture and identity"],
+ why:"The most decorated economist on this list: former President of the Econometric Society and of the EEA, former Rector of Bocconi.",
+ aw:[["President of the Econometric Society 2022",G.esP],["Yrjö Jahnsson Award 2001",G.yj],["BBVA Frontiers of Knowledge Award 2022",G.bbva],["ERC Advanced Grant",G.ercA]],
+ forYou:"Political economy; unlikely to take a first-year MSc student.",
+ c:["Rector of Bocconi 2008–2012","President of the EEA 2007"],
  m:""},
 {s:"francesco-giavazzi",n:"Francesco Giavazzi",sur:"Giavazzi",t:3,role:"Senior Professor · Economics",e:"francesco.giavazzi@unibocconi.it",ra:0,ta:"",
- fit:"Effectively emeritus; no 2026-27 teaching found.",
- c:["NBER Research Associate; CEPR","Economic adviser to Prime Minister Draghi 2021–22","Director General, Italian Treasury 1992–94"],
+ areas:["International monetary economics","European integration","Public debt"],
+ why:"One of the most influential Italian economists: co-author with Blanchard, NBER Research Associate, and economic adviser to Prime Minister Draghi.",
+ aw:[["NBER Research Associate",G.nber],["Economic adviser to PM Draghi 2021–22","Senior policy role at Palazzo Chigi."],["Director General, Italian Treasury 1992–94","Top civil-service role at the Treasury."]],
+ forYou:"Effectively emeritus; no 2026-27 teaching found.",
+ c:["QJE 2003 (with Blanchard); textbook Macroeconomics: A European Perspective"],
  m:""},
 {s:"laura-zanetti",n:"Laura Zanetti",sur:"Zanetti",t:3,role:"Associate Professor · Finance",e:"laura.zanetti@unibocconi.it",ra:0,ta:"",
- fit:"Corporate valuation, not macro.",
- c:["Academic Director, BSc in Economics and Finance (since 2014)","Co-director of the Baffi MONETA unit"],
+ areas:["Corporate valuation","Corporate finance"],
+ why:"Expert in company valuation; directs the BSc in Economics and Finance.",
+ aw:[["Academic Director, BSc in Economics and Finance (since 2014)","Runs a Bocconi degree programme."]],
+ forYou:"Corporate valuation, not macro.",
+ c:["Co-director of the Baffi MONETA unit"],
  m:""},
 
+// ---------------- CORE COURSES
 {s:"raffaella-piccarreta",n:"Raffaella Piccarreta",sur:"Piccarreta",t:"c",role:"Associate Professor · Decision Sciences",e:"raffaella.piccarreta@unibocconi.it",ra:0,ta:"Statistics (BSc, coordinator)",course:"Statistics",
- fit:"Coordinates the BSc Statistics course.",c:["PhD in Statistics, Trento","Fellow of Dondena and BIDSA"],m:"Courses 2026-27: 30001 Statistics (BSc)."},
+ areas:["Statistics","Sequence analysis"],why:"Coordinates the BSc Statistics course.",aw:[],forYou:"TA on BSc Statistics.",c:["PhD in Statistics, Trento"],m:"Courses 2026-27: 30001 Statistics (BSc)."},
 {s:"lucia-spotorno",n:"Lucia Spotorno",sur:"Spotorno",t:"c",role:"Tenured Researcher · Finance",e:"lucia.spotorno@unibocconi.it",ra:0,ta:"Sistema finanziario (BSc, coordinator)",course:"Sistema finanziario",
- fit:"Coordinates the BSc financial system course (about 1,200 students).",c:["PhD in Management, Bocconi"],m:"Courses 2026-27: 30006 Sistema finanziario (BSc)."},
+ areas:["Banking","Insurance"],why:"Coordinates the BSc financial system course (about 1,200 students).",aw:[],forYou:"TA on the BSc financial system course.",c:["PhD in Management, Bocconi"],m:"Courses 2026-27: 30006 Sistema finanziario (BSc)."},
 {s:"simone-cerreia-vioglio",n:"Simone Cerreia Vioglio",sur:"Cerreia Vioglio",t:"c",role:"Full Professor · Decision Sciences",e:"simone.cerreia@unibocconi.it",ra:0,ta:"Mathematics (BSc) and Advanced Mathematics (ESS), course director",course:"Mathematics",
- fit:"Directs the BSc Mathematics courses and Advanced Mathematics in ESS.",c:["PhD Columbia 2010","ERC Starting Grant"],m:"Courses 2026-27: 30062/30063 Mathematics (BSc); 20136 Advanced Mathematics (ESS)."},
+ areas:["Decision theory","Mathematics for economics"],why:"Decision theorist with an ERC grant; directs the BSc maths courses.",aw:[["ERC Starting Grant",G.ercS]],forYou:"TA on BSc Mathematics or Advanced Mathematics.",c:["PhD Columbia 2010"],m:"Courses 2026-27: 30062/30063 Mathematics (BSc); 20136 Advanced Mathematics (ESS)."},
 {s:"massimo-marinacci",n:"Massimo Marinacci",sur:"Marinacci",t:"c",role:"Full Professor · Decision Sciences",e:"massimo.marinacci@unibocconi.it",ra:0,ta:"Advanced Mathematics (ESS)",course:"Advanced Mathematics",
- fit:"Teaches Advanced Mathematics in ESS.",c:["AXA-Bocconi Chair in Risk; two ERC Advanced Grants","Fellow of the Econometric Society; Econometrica 2005"],m:""},
+ areas:["Decision under uncertainty"],why:"World-leading decision theorist: his Econometrica 2005 model of ambiguity is a standard reference.",aw:[["Two ERC Advanced Grants",G.ercA],["Fellow of the Econometric Society",G.es]],forYou:"TA on Advanced Mathematics.",c:["AXA-Bocconi Chair in Risk"],m:""},
 {s:"igor-pruenster",n:"Igor Prünster",sur:"Prünster",t:"c",role:"Full Professor · Decision Sciences",e:"igor.pruenster@unibocconi.it",ra:0,ta:"Advanced Statistics (ESS, course director)",course:"Advanced Statistics",
- fit:"Directs Advanced Statistics in ESS.",c:["Founding Director of BIDSA 2016–24; ERC grant","Editor-in-Chief, Bayesian Analysis"],m:""},
+ areas:["Bayesian statistics"],why:"Leading Bayesian statistician; former President of ISBA, the international Bayesian society.",aw:[["Editor-in-Chief, Bayesian Analysis",G.editor],["ERC grant 2012–18","EU research grant."]],forYou:"TA on Advanced Statistics.",c:["Founding Director of BIDSA 2016–24"],m:""},
 {s:"marco-bonetti",n:"Marco Bonetti",sur:"Bonetti",t:"c",role:"Full Professor · Social and Political Sciences",e:"marco.bonetti@unibocconi.it",ra:0,ta:"Advanced Statistics (ESS)",course:"Advanced Statistics",
- fit:"Teaches Advanced Statistics in ESS; former ESS director.",c:["Previously Harvard and Dana-Farber 1996–2004","Director of the Dondena centre"],m:""},
+ areas:["Biostatistics","Survival analysis"],why:"Former Harvard biostatistician; former director of the MSc ESS.",aw:[],forYou:"TA on Advanced Statistics.",c:["Director of the Dondena centre"],m:""},
 {s:"antonella-mori",n:"Antonella Mori",sur:"Mori",t:"c",role:"Tenured Researcher · Social and Political Sciences",e:"antonella.mori@unibocconi.it",ra:0,ta:"Economics Mod. 2 – Macroeconomics (BSc, one class)",course:"Economics Module 2 (Macroeconomics)",
- fit:"Teaches one class of the BSc macro course.",c:["Head of the Latin America Programme at ISPI"],m:""},
+ areas:["Latin America","Emerging economies"],why:"Heads the Latin America Programme at ISPI.",aw:[],forYou:"TA on one class of BSc macro; works on emerging economies.",c:[],m:""},
 
-{s:"elisa-borghi",n:"Elisa Borghi",sur:"Borghi",t:"l",role:"Lecturer · Economics",e:"elisa.borghi@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Macroeconomics",fit:"Teaches several BSc macro courses.",c:["PhD University of Milan"],m:""},
-{s:"gabriele-natale-deana",n:"Gabriele N. Deana",sur:"Deana",t:"l",role:"Lecturer · Economics",e:"gabriele.deana@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Economics Module 2 (Macroeconomics)",fit:"Teaches four classes of the BSc macro course.",c:["PhD Bocconi 2008; Lecturer since 2023"],m:""},
-{s:"michela-braga",n:"Michela Braga",sur:"Braga",t:"l",role:"Lecturer · Economics",e:"michela.braga@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Macroeconomics",fit:"Teaches BSc macro classes.",c:["PhD Bocconi 2008; Lecturer since 2013"],m:""},
-{s:"anna-gibert-rivas",n:"Anna Gibert Rivas",sur:"Gibert Rivas",t:"l",role:"Lecturer · Economics",e:"anna.gibert@unibocconi.it",ra:0,ta:"",fit:"International finance and applied macro; currently on leave in Barcelona.",c:["PhD EUI 2017"],m:""}
+// ---------------- LECTURERS
+{s:"elisa-borghi",n:"Elisa Borghi",sur:"Borghi",t:"l",role:"Lecturer · Economics",e:"elisa.borghi@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Macroeconomics",areas:["Macroeconomics teaching"],why:"Teaches several BSc macro courses.",aw:[],forYou:"TA on BSc macro.",c:["PhD University of Milan"],m:""},
+{s:"gabriele-natale-deana",n:"Gabriele N. Deana",sur:"Deana",t:"l",role:"Lecturer · Economics",e:"gabriele.deana@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Economics Module 2 (Macroeconomics)",areas:["Macroeconomics teaching"],why:"Teaches four classes of BSc macro.",aw:[],forYou:"TA on BSc macro.",c:["PhD Bocconi 2008"],m:""},
+{s:"michela-braga",n:"Michela Braga",sur:"Braga",t:"l",role:"Lecturer · Economics",e:"michela.braga@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Macroeconomics",areas:["Macroeconomics teaching","Labour"],why:"Teaches BSc macro classes.",aw:[],forYou:"TA on BSc macro.",c:["PhD Bocconi 2008"],m:""},
+{s:"anna-gibert-rivas",n:"Anna Gibert Rivas",sur:"Gibert Rivas",t:"l",role:"Lecturer · Economics",e:"anna.gibert@unibocconi.it",ra:0,ta:"",areas:["International finance","Applied macro"],why:"Works on international finance.",aw:[],forYou:"Currently on leave in Barcelona.",c:["PhD EUI 2017"],m:""}
 ];
 
+const TIERS={
+ 1:{name:"Tier 1",desc:"Closest to your field and realistic to reach",color:"#0f6b5c"},
+ 2:{name:"Tier 2",desc:"Good options, less central to your field",color:"#2f5fa8"},
+ 3:{name:"Tier 3",desc:"Possible, but far from your field or hard to reach",color:"#8a6d3b"},
+ c:{name:"Core courses",desc:"TA only, on courses you have taken or are taking",color:"#7a4fa3"},
+ l:{name:"Macro lecturers",desc:"Teach BSc macroeconomics classes; teaching rather than research",color:"#7c7c7c"}
+};
 const KEY="anna-ra-ta-v1";
 let votes={};try{votes=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(votes))}catch(e){}};
 let view="all";
-
 function mailto(p){
   const role=p.course?`a research or teaching assistant for ${p.course}`:"a research or teaching assistant";
   const body=`Dear Professor ${p.sur},\n\nI am a first-year student in the MSc in Economic and Social Sciences, after a BSc in Economics and Management at Bocconi. I am mainly interested in macroeconomics.\n\nI wanted to ask whether you might need ${role}, this year or next.\n\nI attach my CV. Thank you for your time.\n\nBest regards,\n`;
   return `mailto:${p.e}?subject=${encodeURIComponent("Research / teaching assistant")}&body=${encodeURIComponent(body)}`;
 }
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ini=n=>n.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join("");
-
+function fig(p){
+  const c=CROP[p.s];
+  if(!PH[p.s]||!c) return `<div class="ini">${ini(p.n)}</div>`;
+  return `<img loading="lazy" src="${PH[p.s]}" alt="" style="width:${c[0]}%;left:${c[1]}%;top:${c[2]}%" onerror="this.outerHTML='<div class=ini>${ini(p.n)}</div>'">`;
+}
 function card(p,i){
   const T=TIERS[p.t]; const v=votes[p.s]||"";
   const num=typeof p.t==="number"?`#${i}`:T.name;
-  const img=PH[p.s]?`<img loading="lazy" src="${PH[p.s]}" alt="" onerror="this.remove()">`:"";
-  return `<article class="card ${v}" data-s="${p.s}">
-   <div class="ph" style="background:${T.color}">${img||`<div class="ini">${ini(p.n)}</div>`}
-     <span class="rank" style="background:${T.color}">${num}</span>
-     <div class="nm"><h3>${esc(p.n)}</h3><div>${esc(p.role)}</div></div></div>
+  return `<article class="card ${v}" data-s="${p.s}" style="--tc0:${T.color}">
+   <div class="top"><div class="fig">${fig(p)}</div>
+     <div class="id"><span class="rank">${num}</span><h3>${esc(p.n)}</h3><div class="role">${esc(p.role)}</div>
+       <div class="chips">${p.ra?'<span class="chip ra">RA</span>':''}${p.ta?`<span class="chip ta">TA · ${esc(p.ta)}</span>`:''}</div></div></div>
+   <div class="areas">${p.areas.map(a=>`<span class="area">${esc(a)}</span>`).join("")}</div>
    <div class="body">
-     <div class="chips">${p.ra?'<span class="chip ra">RA</span>':''}${p.ta?`<span class="chip ta">TA · ${esc(p.ta)}</span>`:''}</div>
-     <p class="fit">${esc(p.fit)}</p>
-     <ul>${p.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-     ${p.m?`<div class="more">${esc(p.m)}</div>`:""}
-     <div class="mail"><code>${p.e}</code><button class="mini" data-copy="${p.e}">Copy</button><a class="mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.unibocconi.it/en/faculty/${p.s}">Profile</a></div>
+     <h4>Why strong</h4><p class="why">${esc(p.why)}</p>
+     ${p.aw.length?`<h4>Recognitions and what they mean</h4><ul class="aw">${p.aw.map(a=>`<li><b>${esc(a[0])}</b><span>${esc(a[1])}</span></li>`).join("")}</ul>`:""}
+     <h4>For you</h4><p class="foryou">${esc(p.forYou)}</p>
+     ${(p.c.length||p.m)?`<details><summary>Career and courses</summary>${p.c.length?`<ul>${p.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${p.m?`<p>${esc(p.m)}</p>`:""}</details>`:""}
+     <div class="mail"><code>${p.e}</code><button class="mini" data-copy="${p.e}">Copy</button><a class="mini" target="_blank" rel="noopener" href="https://www.unibocconi.it/en/faculty/${p.s}">Profile</a></div>
    </div>
    <div class="vote"><button class="b-yes" data-v="yes">Yes</button><button class="b-no" data-v="no">No</button></div>
    <a class="write" href="${mailto(p)}">Write email</a>
   </article>`;
 }
-
 function render(){
   const f=document.getElementById("filters");
   const n={all:P.length,yes:P.filter(p=>votes[p.s]==="yes").length,open:P.filter(p=>!votes[p.s]).length,no:P.filter(p=>votes[p.s]==="no").length};
@@ -325,20 +474,17 @@ function render(){
   const keep=p=>view==="all"||(view==="yes"&&votes[p.s]==="yes")||(view==="no"&&votes[p.s]==="no")||(view==="open"&&!votes[p.s]);
   let html="",rank=0;
   for(const t of [1,2,3,"c","l"]){
-    const list=P.filter(p=>p.t===t);
-    const items=list.map(p=>{if(typeof t==="number")rank++;return keep(p)?card(p,rank):""}).join("");
+    const items=P.filter(p=>p.t===t).map(p=>{if(typeof t==="number")rank++;return keep(p)?card(p,rank):""}).join("");
     if(items) html+=`<div class="tier"><h2 style="color:${TIERS[t].color}">${TIERS[t].name}</h2><span>${TIERS[t].desc}</span></div><div class="grid">${items}</div>`;
   }
   document.getElementById("main").innerHTML=html||`<p class="sub">Nothing here yet.</p>`;
   const yes=P.filter(p=>votes[p.s]==="yes");
-  const tray=document.getElementById("tray");
-  tray.classList.toggle("show",yes.length>0);
+  document.getElementById("tray").classList.toggle("show",yes.length>0);
   document.getElementById("trayN").textContent=`${yes.length} selected`;
   document.getElementById("trayNames").textContent=yes.map(p=>p.sur).join(", ");
 }
 function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1400)}
 async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){prompt("Copy:",t)}}
-
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.f){view=b.dataset.f;render();return}
