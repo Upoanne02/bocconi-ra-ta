@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bocconi RA / TA shortlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ee; --card:#ffffff; --ink:#1c1b1a; --muted:#6b6863; --line:#e6e2db;
+  --t1:#0f6b5c; --t2:#2f5fa8; --t3:#8a6d3b; --tc:#7a4fa3; --tl:#7c7c7c;
+  --yes:#1f8a4c; --yes-bg:#e5f4eb; --no:#c63b32; --no-bg:#fbe9e7;
+  --chip:#efece6;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#151514;--card:#1f1e1d;--ink:#f1efeb;--muted:#a19d96;--line:#33312e;--chip:#2a2927;--yes-bg:#173424;--no-bg:#3a1c19}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:28px 16px 8px;max-width:1240px;margin:0 auto}
+h1{font-size:26px;font-weight:800;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:14px;line-height:1.45;max-width:760px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:16px 0 4px}
+.route{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45}
+.route b{display:block;font-size:14px;margin-bottom:2px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:600 13px Inter,sans-serif;cursor:pointer}
+.f.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{margin-left:auto;font-size:13px;color:var(--muted)}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 120px}
+.tier{margin:26px 0 12px;display:flex;align-items:baseline;gap:10px}
+.tier h2{margin:0;font-size:18px;font-weight:800}
+.tier span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease, opacity .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.card.no{opacity:.45}
+.card.yes{outline:3px solid var(--yes)}
+.ph{position:relative;height:230px;background:var(--chip);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.ph .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:#fff}
+.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.72),transparent)}
+.ph .nm{position:absolute;left:16px;right:16px;bottom:12px;z-index:1;color:#fff}
+.ph .nm h3{margin:0;font-size:21px;font-weight:800;letter-spacing:-.2px}
+.ph .nm div{font-size:12.5px;opacity:.92;margin-top:2px}
+.rank{position:absolute;top:12px;left:12px;z-index:1;color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px}
+.body{padding:14px 16px 6px;flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--chip)}
+.chip.ra{background:#dfeaf8;color:#21497f}
+.chip.ta{background:#efe3f7;color:#5b2f80}
+@media (prefers-color-scheme: dark){.chip.ra{background:#1f3048;color:#bcd3f2}.chip.ta{background:#352543;color:#dcc4ef}}
+.fit{font-size:14px;line-height:1.45;font-weight:600;margin:0 0 10px}
+ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ink)}
+li{margin-bottom:3px}
+.more{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.more a{color:inherit}
+.mail{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:13px;flex-wrap:wrap}
+.mail code{background:var(--chip);padding:4px 8px;border-radius:8px;font-size:12.5px;word-break:break-all}
+.mini{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 9px;font:600 12px Inter,sans-serif;cursor:pointer}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 16px}
+.vote button{border:0;border-radius:12px;padding:11px;font:700 14px Inter,sans-serif;cursor:pointer}
+.b-yes{background:var(--yes-bg);color:var(--yes)}
+.b-no{background:var(--no-bg);color:var(--no)}
+.card.yes .b-yes{background:var(--yes);color:#fff}
+.card.no .b-no{background:var(--no);color:#fff}
+.write{display:none;margin:0 16px 16px;text-align:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:11px;font:700 14px Inter,sans-serif;text-decoration:none}
+.card.yes .write{display:block}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none}
+.tray.show{display:block}
+.tray-in{max-width:1240px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tray b{font-size:14px}
+.tray .names{font-size:13px;color:var(--muted);flex:1;min-width:160px}
+.tray button{border:0;border-radius:10px;padding:10px 14px;font:700 13px Inter,sans-serif;cursor:pointer;background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (max-width:560px){
+  .f{padding:6px 10px;font-size:12px}
+  .count{display:none}
+  .tray-in{flex-wrap:nowrap;gap:8px}
+  .tray .names{display:none}
+  .tray button{padding:9px 11px;font-size:12.5px}
+  .tray b{flex:1}
+  .ph{height:250px}
+}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 140px;font-size:12px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bocconi RA / TA shortlist</h1>
+  <div class="sub">Professors you could assist as a research assistant (RA) or teaching assistant (TA), ranked by fit with macro and international finance. Mark Yes or No on each card; your choices stay on this device. Yes opens a ready email draft.</div>
+  <div class="routes">
+    <div class="route"><b>IGIER RA database</b>Email igier@unibocconi.it, subject "Name Surname - application for RAship", English CV attached. IGIER forwards it to its fellows.</div>
+    <div class="route"><b>Visiting Students Initiative</b>IGIER-BIDSA call for first-year ESS students. The 2026 call ran from January to 19 February; the 2027 call is not out yet.</div>
+    <div class="route"><b>Open paid RA post</b>jobmarket.unibocconi.eu, ID 1036 (Prof. Deserranno, development economics): "a master student in economics". Deadline 16 Dec 2026, 17:00.</div>
+  </div>
+</header>
+
+<div class="bar"><div class="bar-in" id="filters"></div></div>
+<main id="main"></main>
+<footer>Sources: official Bocconi faculty pages, CVs and personal websites, checked on 4 and 7 December 2026. Course pages for 2026-27 still show 2025-26 content, so instructors may change. Photos: Bocconi faculty pages.</footer>
+
+<div class="tray" id="tray"><div class="tray-in">
+  <b id="trayN"></b><span class="names" id="trayNames"></span>
+  <button id="copyList">Copy list</button><button id="copyMails">Copy emails</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PH={
+"tommaso-monacelli":"https://www.unibocconi.it/sites/default/files/media/images/monacelli.jpg.png",
+"carlo-ambrogio-favero":"https://www.unibocconi.it/sites/default/files/media/images/Favero%203.jpg",
+"dmytro-sergeyev":"https://www.unibocconi.it/sites/default/files/media/images/D_Sergeyev.jpg",
+"giuseppe-ferraguto":"https://www.unibocconi.it/sites/default/files/media/images/Foto_Ferraguto.JPG",
+"luigi-iovino":"https://www.unibocconi.it/sites/default/files/media/images/foto_website2.jpg",
+"luca-sala":"https://www.unibocconi.it/sites/default/files/media/images/Luca-Sala_570.jpg",
+"massimiliano-marcellino":"https://www.unibocconi.it/sites/default/files/media/images/marcellino-570.jpg",
+"antonella-trigari":"https://www.unibocconi.it/sites/default/files/media/images/trigari-570.jpg",
+"martin-gunter-kornejew":"https://www.unibocconi.it/sites/default/files/media/images/DSC04326_small_0.jpg",
+"basile-grassi":"https://www.unibocconi.it/sites/default/files/media/images/grassi-570.jpg",
+"massimo-guidolin":"https://www.unibocconi.it/sites/default/files/media/images/Guidolin_ricevuta%20in%20dip.fin_RITAGLITA.jpg",
+"mariano-massimiliano-croce":"https://www.unibocconi.it/sites/default/files/media/images/Croce_PTN05465.jpg",
+"nicola-limodio":"https://www.unibocconi.it/sites/default/files/media/images/PTN053142.jpg",
+"donato-masciandaro":"https://www.unibocconi.it/sites/default/files/media/images/dm%20casual%20%202023.png",
+"josefina-cenzon":"https://www.unibocconi.it/sites/default/files/media/images/DSC04386_compressed.jpg",
+"roberto-perotti":"https://www.unibocconi.it/sites/default/files/media/images/matteo-renzi-squadra-roberto-perotti-767x1024.jpg",
+"marco-maffezzoli":"https://www.unibocconi.it/sites/default/files/media/images/Maffezzoli-570.jpg",
+"nicola-pavoni":"https://www.unibocconi.it/sites/default/files/media/images/pavoni20111012155831.jpg",
+"marta-prato":"https://www.unibocconi.it/sites/default/files/media/images/Marta-FINAL-001.jpg",
+"gianmarco-ottaviano":"https://www.unibocconi.it/sites/default/files/media/images/OTTAVIANO-GIANMARCO-570.jpg",
+"nicola-gennaioli":"https://www.unibocconi.it/sites/default/files/media/images/Gennaioli_PTN05389.jpg",
+"elena-carletti":"https://www.unibocconi.it/sites/default/files/media/images/FOTO%20CARLETTI_RITAGLIATA.jpg",
+"jerome-frans-adda":"https://www.unibocconi.it/sites/default/files/media/images/ADDA-JEROME-FRANS.jpg",
+"guido-tabellini":"https://www.unibocconi.it/sites/default/files/media/images/foto_new_Tab.jpg",
+"francesco-giavazzi":"https://www.unibocconi.it/sites/default/files/media/images/GIAVAZZI-FRANCESCO-570.jpg",
+"laura-zanetti":"https://www.unibocconi.it/sites/default/files/media/images/IMG_2828.jpeg",
+"lucia-spotorno":"https://www.unibocconi.it/sites/default/files/media/images/Spotorno_PTN05288.jpg",
+"marco-bonetti":"https://www.unibocconi.it/sites/default/files/media/images/BonettiMarco.jpg",
+"antonella-mori":"https://www.unibocconi.it/sites/default/files/media/images/mori2.jpg",
+"elisa-borghi":"https://www.unibocconi.it/sites/default/files/media/images/borghi-570.jpg",
+"gabriele-natale-deana":"https://www.unibocconi.it/sites/default/files/media/images/Deana.jpg",
+"michela-braga":"https://www.unibocconi.it/sites/default/files/media/images/Foto_0.jpg",
+"anna-gibert-rivas":"https://www.unibocconi.it/sites/default/files/media/images/Gibert-Riva-570.jpg"
+};
+
+const TIERS={
+ 1:{name:"Tier 1",desc:"Closest to your field and realistic to reach",color:"var(--t1)"},
+ 2:{name:"Tier 2",desc:"Good options, less central to your field",color:"var(--t2)"},
+ 3:{name:"Tier 3",desc:"Possible, but far from your field or hard to reach",color:"var(--t3)"},
+ c:{name:"Core courses",desc:"TA only, on courses you have taken or are taking",color:"var(--tc)"},
+ l:{name:"Macro lecturers",desc:"Teach BSc macroeconomics classes; teaching rather than research",color:"var(--tl)"}
+};
+
+// course: name of the course to mention in the email, if any
+const P=[
+{s:"tommaso-monacelli",n:"Tommaso Monacelli",sur:"Monacelli",t:1,role:"Full Professor · Economics",e:"tommaso.monacelli@unibocconi.it",ra:1,ta:"International Macroeconomics and Finance (MSc), from 2027-28",course:"International Macroeconomics and Finance",
+ fit:"The closest match to your field: exchange rates, capital flows and monetary policy in open economies.",
+ c:["Full Professor since 2011; Chair of the Economics Department 2017–2022","Co-editor, Journal of International Economics (since 2022); associate editor, IMF Economic Review","ECB Wim Duisenberg Fellow 2026; past consultant to the IMF (World Economic Outlook, 2007–08) and the ECB (2004–05)","AER 2016 and REStud 2005 with Galí; ERC Starting Grant 2012–2016"],
+ m:"Courses 2026-27: 20970 International Macroeconomics and Finance (MSc, 1st sem.); 30459 Macroeconomics and Economic Policy (BSc). Fellow of IGIER and CEPR."},
+{s:"carlo-ambrogio-favero",n:"Carlo A. Favero",sur:"Favero",t:1,role:"Full Professor · Economics and Finance",e:"carlo.favero@unibocconi.it",ra:1,ta:"",
+ fit:"Bond yields, the term structure and monetary policy. Runs an active research unit at the Baffi Centre (MTCAP).",
+ c:["Deutsche Bank Chair in Asset Pricing and Quantitative Finance","Director of IGIER 2000–2010, President 2011–2016; Head of the Finance Department 2013–2019","Council of Experts, Italian Treasury (MEF), since 2017","Hayek Prize 2020 for Austerity (with Alesina and Giavazzi); JME 2006 \"Taylor Rules and the Term Structure\"; JFQA 2023"],
+ m:"Courses 2026-27: 30490 Fiscal Macroeconomics (BSc, 2nd sem.); 20630 Introduction to Sport Analytics (MSc)."},
+{s:"dmytro-sergeyev",n:"Dmytro Sergeyev",sur:"Sergeyev",t:1,role:"Associate Professor · Economics",e:"dmytro.sergeyev@unibocconi.it",ra:1,ta:"International and Monetary Economics (BSc, 2nd sem.)",course:"International and Monetary Economics",
+ fit:"International finance and macro. His large BSc course is on topics you have already studied, and he is easier to reach than a full professor.",
+ c:["Associate Professor since 2022; IGIER since 2013; CEPR Research Affiliate (International Macroeconomics)","ECB Lamfalussy Fellowship 2013; dissertation internship at the New York Fed 2012","Visiting Assistant Professor, UC Berkeley 2017–18","REStud 2023 (with Iovino) and 2024; paper on oil shocks in revise-and-resubmit at the AER"],
+ m:"Courses 2026-27: 30054 International and Monetary Economics (BSc, course director); 40981 Reading Group in Economic Policy (PhD)."},
+{s:"giuseppe-ferraguto",n:"Giuseppe Ferraguto",sur:"Ferraguto",t:1,role:"Associate Professor · Economics",e:"giuseppe.ferraguto@unibocconi.it",ra:0,ta:"Economics Mod. 2 – Macroeconomics (BSc, course director)",course:"Economics Module 2 (Macroeconomics)",
+ fit:"Directs the BSc macro course you took and coordinates undergraduate macro: the most direct route to a TA role. Not a research contact.",
+ c:["Associate Professor since 1992","Bocconi teaching award 2013; Innovation in Teaching Award 2018","Author of the Egea macroeconomics exercise book (7th edition, 2021)","Former director of the Master in Economics (2002–05)"],
+ m:"Courses 2026-27: 30066 Economics Module 2 – Macroeconomics (BSc)."},
+{s:"luigi-iovino",n:"Luigi Iovino",sur:"Iovino",t:1,role:"Associate Professor · Economics · Director, MSc ESS",e:"luigi.iovino@unibocconi.it",ra:1,ta:"",
+ fit:"Director of your programme, with an ERC grant running since 2023. Also the right person to ask how RA and TA roles work in ESS.",
+ c:["Listed as Program Director of the MSc in Economic and Social Sciences","Coordinator of the ERC Consolidator Grant GEM (expectations and macroeconomics), since 2023","CEPR; IGIER; visiting scholar at the New York Fed 2015–16","AER 2016, JPE 2021, REStud 2023 (with Sergeyev)"],
+ m:"Courses 2026-27: 30172 Financial Macroeconomics (BSc); 40213 Macroeconomics 4 (PhD)."},
+{s:"luca-sala",n:"Luca Sala",sur:"Sala",t:1,role:"Associate Professor · Economics",e:"luca.sala@unibocconi.it",ra:1,ta:"Macroeconometrics (MSc), after taking it",course:"Macroeconometrics",
+ fit:"Time-series econometrics and monetary policy: the empirical side of macro.",
+ c:["Associate Professor since 2010; PhD ECARES (ULB) 2003","IMF consultant (World Economic Outlook, 2008); visiting scholar at Norges Bank and Danmarks Nationalbank","Deputy Director of the Bocconi PhD 2014–2019; fellow of IGIER and Baffi","NBER Macroeconomics Annual 2004 (with Giannone and Reichlin); JME 2009 (with Canova)"],
+ m:"Courses 2026-27: 20532 Macroeconometrics (MSc); 20594 Econometrics for Big Data (MSc)."},
+{s:"massimiliano-marcellino",n:"Massimiliano Marcellino",sur:"Marcellino",t:1,role:"Full Professor · Econometrics · Director, Baffi Centre",e:"massimiliano.marcellino@unibocconi.it",ra:1,ta:"Econometrics (ESS, 2nd sem.), after taking it",course:"Econometrics",
+ fit:"Your Econometrics professor next semester and the strongest empirical macro profile. Very busy running the Baffi Centre.",
+ c:["Director of the Baffi Centre since January 2025","Head of the EUI Economics Department 2009–2011","Advisor to the ECB, Bank of Italy, Bundesbank, BIS, IMF and World Bank (years not stated)","Associate editor, Journal of Business & Economic Statistics; book Applied Economic Forecasting (OUP 2018)"],
+ m:"Courses 2026-27: 20203 Econometrics (ESS, compulsory, 2nd sem.); 40272 Econometrics 3 (PhD)."},
+{s:"antonella-trigari",n:"Antonella Trigari",sur:"Trigari",t:1,role:"Full Professor · Economics",e:"antonella.trigari@unibocconi.it",ra:1,ta:"Advanced Macroeconomics (ESS, 2nd sem.), after taking it",course:"Advanced Macroeconomics",
+ fit:"Your Advanced Macroeconomics professor. Works on labour markets rather than international finance; CEPR visiting chair in fall 2026.",
+ c:["Director of the MSc ESS 2019–2026","Editor-in-Chief, B.E. Journal of Macroeconomics (since 2023)","Bocconi Prize for Excellence in Teaching 2024; European Parliament Monetary Policy Expert Panel 2024–2028","JPE 2009 (with Gertler); AER 2026"],
+ m:"Courses 2026-27: 20285 Advanced Macroeconomics (ESS, compulsory, 2nd sem.)."},
+
+{s:"martin-gunter-kornejew",n:"Martin Kornejew",sur:"Kornejew",t:2,role:"Assistant Professor · Finance",e:"martin.kornejew@unibocconi.it",ra:1,ta:"",
+ fit:"Credit cycles and debt crises using long historical macro-financial data. Early-career professors often need help with data work.",
+ c:["Assistant Professor since September 2024; PhD Bonn 2024 (committee incl. Schularick)","Research fellow, Kiel Institute Macro Finance Lab; IGIER and Baffi affiliate","EFA Doctoral Tutorial Best Paper Award 2023","RFS 2022 \"Zombies at Large?\" (with Jordà, Schularick, Taylor); NBER Macroeconomics Annual 2024"],
+ m:"Courses 2026-27: 30729 Finance Module 2 – Corporate Finance (BSc)."},
+{s:"basile-grassi",n:"Basile Grassi",sur:"Grassi",t:2,role:"Associate Professor · Economics",e:"basile.grassi@unibocconi.it",ra:1,ta:"Economics Mod. 2 – Macroeconomics (BSc, one class)",course:"Economics Module 2 (Macroeconomics)",
+ fit:"Macroeconomics and firm networks; teaches one class of your BSc macro course.",
+ c:["PhD Paris School of Economics 2014; postdoc at Nuffield College, Oxford 2014–17","CEPR Research Fellow; IGIER","Louis Forest PhD thesis prize 2015","AER 2019 (with Carvalho); JFE 2024"],
+ m:"Courses 2026-27: 30066 Macroeconomics (BSc); 40407 Advanced Macroeconomics 2 (PhD)."},
+{s:"massimo-guidolin",n:"Massimo Guidolin",sur:"Guidolin",t:2,role:"Full Professor · Finance",e:"massimo.guidolin@unibocconi.it",ra:1,ta:"",
+ fit:"Empirical macro-finance and forecasting; former Federal Reserve economist.",
+ c:["Full Professor since 2010; PhD UC San Diego 2000","Senior economist, then vice-president, Federal Reserve Bank of St. Louis","Directs the Baffi ASSET unit; associate editor of journals in financial econometrics and forecasting","Journal of Econometrics 2019; JFQA 2016"],
+ m:"Courses 2026-27: Financial Data Science, Investments, Econometrics 2 and others."},
+{s:"mariano-massimiliano-croce",n:"Mariano M. Croce",sur:"Croce",t:2,role:"Full Professor · Finance · Director, PhD Econ & Finance",e:"mariano.croce@unibocconi.it",ra:1,ta:"",
+ fit:"International asset pricing and macro-finance.",
+ c:["Full Professor since 2018; PhD NYU 2007","UNC Kenan-Flagler 2007–2018","CEPR Research Fellow; editor, Economics Letters; AER editorial board","AER 2018; Journal of Finance 2013 (international asset pricing)"],
+ m:"Courses 2026-27: Finance 3, Empirical Methods for Finance, Capital Markets and others."},
+{s:"nicola-limodio",n:"Nicola Limodio",sur:"Limodio",t:2,role:"Associate Professor · Finance",e:"nicola.limodio@unibocconi.it",ra:1,ta:"",
+ fit:"Finance and development, with an ERC grant. The only professor here whose CV lists former RAs and pre-docs.",
+ c:["Associate Professor since 2024; PhD LSE 2017","ERC Starting Grant 2023 (FINDEV)","CEPR Research Affiliate; J-PAL invited researcher","Econometrica 2022; REStud 2022"],
+ m:"Courses 2026-27: Financial Markets and Institutions (BSc), Finance and Development (MSc)."},
+{s:"donato-masciandaro",n:"Donato Masciandaro",sur:"Masciandaro",t:2,role:"Full Professor · Economics",e:"donato.masciandaro@unibocconi.it",ra:1,ta:"",
+ fit:"Central banks and monetary institutions: the policy side.",
+ c:["Chair in Economics of Financial Regulation","Director of the Baffi Centre 2018–2024; now Honorary President and head of the MONETA unit","President of SUERF since 2024; economic counsellor at the Italian Treasury","Grilli–Masciandaro–Tabellini central bank independence index (Economic Policy 1991)"],
+ m:"Courses 2026-27: 20841 Monetary Policy and Financial Regulation (MSc, 2nd sem.)."},
+{s:"josefina-cenzon",n:"Josefina Cenzon",sur:"Cenzon",t:2,role:"Assistant Professor · Finance",e:"josefina.cenzon@unibocconi.it",ra:1,ta:"Financial Markets and Institutions (BSc)",course:"Financial Markets and Institutions",
+ fit:"Inflation expectations and household finance; early-career.",
+ c:["Assistant Professor since 2024; PhD Pompeu Fabra 2024","UniCredit Foundation Fellow; IGIER affiliate","JME 2024 (mortgage choice and inflation experiences)"],
+ m:"Courses 2026-27: 30728 Finance Module 1 – Financial Markets and Institutions (BSc)."},
+{s:"roberto-perotti",n:"Roberto Perotti",sur:"Perotti",t:2,role:"Full Professor · Economics",e:"roberto.perotti@unibocconi.it",ra:0,ta:"Monetary Policy (MSc, 1st sem.), after taking it",course:"Monetary Policy",
+ fit:"His MSc course covers the yield curve, QE and TARGET balances.",
+ c:["Full Professor since 2005","Director of IGIER 2006–2008","Other recognitions not checked"],
+ m:"Courses 2026-27: 20297 Monetary Policy (MSc, 1st sem.)."},
+{s:"marco-maffezzoli",n:"Marco Maffezzoli",sur:"Maffezzoli",t:2,role:"Associate Professor · Economics",e:"marco.maffezzoli@unibocconi.it",ra:0,ta:"BSc macro courses",course:"Monetary Theory and Policy",
+ fit:"Runs several large BSc macro courses; thesis officer of the department.",
+ c:["Associate Professor since 2004","Fellow of IGIER and Baffi","DSGE and open-economy models; Review of Economic Dynamics, Economic Journal 2007"],
+ m:"Courses 2026-27: 30159 Monetary Theory and Policy (BSc); 30453 Foundations of Economics – Macro (BSc)."},
+{s:"nicola-pavoni",n:"Nicola Pavoni",sur:"Pavoni",t:2,role:"Full Professor · Economics",e:"nicola.pavoni@unibocconi.it",ra:1,ta:"",
+ fit:"Macro of consumption and taxation; less international.",
+ c:["Full Professor since 2010; previously UCL 2000–2010","ERC Starting Grant 2008–11; EEA Young Economist Award 2002","Co-editor, JEEA 2018–2025; Director of the Bocconi PhD 2013–19","Econometrica 2011; AER 2020"],
+ m:""},
+{s:"marta-prato",n:"Marta Prato",sur:"Prato",t:2,role:"Assistant Professor · Economics",e:"marta.prato@unibocconi.it",ra:1,ta:"",
+ fit:"Growth, innovation and migration. Did her BSc and MSc at Bocconi and was an RA here herself.",
+ c:["Assistant Professor since 2023; PhD Chicago 2022; Cowles postdoc at Yale","CEPR Research Affiliate; IGIER","EEA-UniCredit Best Job Market Paper 2021","QJE 2025; JPE 2026"],
+ m:"Courses 2026-27: 21110 Innovation, Inequality and Growth (MSc)."},
+
+{s:"gianmarco-ottaviano",n:"Gianmarco Ottaviano",sur:"Ottaviano",t:3,role:"Full Professor · Economics",e:"gianmarco.ottaviano@unibocconi.it",ra:1,ta:"",
+ fit:"International trade rather than finance.",
+ c:["Achille and Giulia Boroli Chair in European Studies; LSE 2011–2018","ERC Advanced Grant; co-editor, Journal of International Economics (since 2024)","REStud 2008 (with Melitz); AER 2013"],
+ m:"Courses 2026-27: 30468 International Economics and Finance (BSc)."},
+{s:"nicola-gennaioli",n:"Nicola Gennaioli",sur:"Gennaioli",t:3,role:"Full Professor · Finance",e:"nicola.gennaioli@unibocconi.it",ra:1,ta:"Financial Markets and Institutions (BSc, course director)",course:"Financial Markets and Institutions",
+ fit:"Behavioural finance and crises; one of the strongest researchers at Bocconi, outside your department.",
+ c:["ERC Advanced Grant; Fellow of the Econometric Society","Managing Editor, REStud 2015–2021","Journal of Finance 2014; book A Crisis of Beliefs"],
+ m:"Courses 2026-27: 30728 Financial Markets and Institutions (BSc); 21047 Behavioral Economics and Finance (MSc)."},
+{s:"elena-carletti",n:"Elena Carletti",sur:"Carletti",t:3,role:"Full Professor · Finance · Dean for Research",e:"elena.carletti@unibocconi.it",ra:1,ta:"",
+ fit:"Banking and financial regulation.",
+ c:["Full Professor since 2013; previously EUI 2008–13","ESRB Advisory Scientific Committee 2015–23; Bundesbank Research Professor","President of the European Finance Association 2022"],
+ m:""},
+{s:"jerome-frans-adda",n:"Jérôme Adda",sur:"Adda",t:3,role:"Full Professor · Economics",e:"jerome.adda@unibocconi.it",ra:1,ta:"",
+ fit:"Labour and health economics; macro is secondary.",
+ c:["Professor at Bocconi since 2014; previously UCL 1998–2014","Fellow of the Econometric Society 2025","JPE 2017; QJE 2016"],
+ m:""},
+{s:"guido-tabellini",n:"Guido Tabellini",sur:"Tabellini",t:3,role:"Distinguished Professor · Economics",e:"guido.tabellini@unibocconi.it",ra:1,ta:"",
+ fit:"Political economy; unlikely to take a first-year MSc student.",
+ c:["Rector of Bocconi 2008–2012","President of the Econometric Society 2022 and of the EEA 2007","ERC Advanced Grant; BBVA Frontiers of Knowledge Award 2022"],
+ m:""},
+{s:"francesco-giavazzi",n:"Francesco Giavazzi",sur:"Giavazzi",t:3,role:"Senior Professor · Economics",e:"francesco.giavazzi@unibocconi.it",ra:0,ta:"",
+ fit:"Effectively emeritus; no 2026-27 teaching found.",
+ c:["NBER Research Associate; CEPR","Economic adviser to Prime Minister Draghi 2021–22","Director General, Italian Treasury 1992–94"],
+ m:""},
+{s:"laura-zanetti",n:"Laura Zanetti",sur:"Zanetti",t:3,role:"Associate Professor · Finance",e:"laura.zanetti@unibocconi.it",ra:0,ta:"",
+ fit:"Corporate valuation, not macro.",
+ c:["Academic Director, BSc in Economics and Finance (since 2014)","Co-director of the Baffi MONETA unit"],
+ m:""},
+
+{s:"raffaella-piccarreta",n:"Raffaella Piccarreta",sur:"Piccarreta",t:"c",role:"Associate Professor · Decision Sciences",e:"raffaella.piccarreta@unibocconi.it",ra:0,ta:"Statistics (BSc, coordinator)",course:"Statistics",
+ fit:"Coordinates the BSc Statistics course.",c:["PhD in Statistics, Trento","Fellow of Dondena and BIDSA"],m:"Courses 2026-27: 30001 Statistics (BSc)."},
+{s:"lucia-spotorno",n:"Lucia Spotorno",sur:"Spotorno",t:"c",role:"Tenured Researcher · Finance",e:"lucia.spotorno@unibocconi.it",ra:0,ta:"Sistema finanziario (BSc, coordinator)",course:"Sistema finanziario",
+ fit:"Coordinates the BSc financial system course (about 1,200 students).",c:["PhD in Management, Bocconi"],m:"Courses 2026-27: 30006 Sistema finanziario (BSc)."},
+{s:"simone-cerreia-vioglio",n:"Simone Cerreia Vioglio",sur:"Cerreia Vioglio",t:"c",role:"Full Professor · Decision Sciences",e:"simone.cerreia@unibocconi.it",ra:0,ta:"Mathematics (BSc) and Advanced Mathematics (ESS), course director",course:"Mathematics",
+ fit:"Directs the BSc Mathematics courses and Advanced Mathematics in ESS.",c:["PhD Columbia 2010","ERC Starting Grant"],m:"Courses 2026-27: 30062/30063 Mathematics (BSc); 20136 Advanced Mathematics (ESS)."},
+{s:"massimo-marinacci",n:"Massimo Marinacci",sur:"Marinacci",t:"c",role:"Full Professor · Decision Sciences",e:"massimo.marinacci@unibocconi.it",ra:0,ta:"Advanced Mathematics (ESS)",course:"Advanced Mathematics",
+ fit:"Teaches Advanced Mathematics in ESS.",c:["AXA-Bocconi Chair in Risk; two ERC Advanced Grants","Fellow of the Econometric Society; Econometrica 2005"],m:""},
+{s:"igor-pruenster",n:"Igor Prünster",sur:"Prünster",t:"c",role:"Full Professor · Decision Sciences",e:"igor.pruenster@unibocconi.it",ra:0,ta:"Advanced Statistics (ESS, course director)",course:"Advanced Statistics",
+ fit:"Directs Advanced Statistics in ESS.",c:["Founding Director of BIDSA 2016–24; ERC grant","Editor-in-Chief, Bayesian Analysis"],m:""},
+{s:"marco-bonetti",n:"Marco Bonetti",sur:"Bonetti",t:"c",role:"Full Professor · Social and Political Sciences",e:"marco.bonetti@unibocconi.it",ra:0,ta:"Advanced Statistics (ESS)",course:"Advanced Statistics",
+ fit:"Teaches Advanced Statistics in ESS; former ESS director.",c:["Previously Harvard and Dana-Farber 1996–2004","Director of the Dondena centre"],m:""},
+{s:"antonella-mori",n:"Antonella Mori",sur:"Mori",t:"c",role:"Tenured Researcher · Social and Political Sciences",e:"antonella.mori@unibocconi.it",ra:0,ta:"Economics Mod. 2 – Macroeconomics (BSc, one class)",course:"Economics Module 2 (Macroeconomics)",
+ fit:"Teaches one class of the BSc macro course.",c:["Head of the Latin America Programme at ISPI"],m:""},
+
+{s:"elisa-borghi",n:"Elisa Borghi",sur:"Borghi",t:"l",role:"Lecturer · Economics",e:"elisa.borghi@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Macroeconomics",fit:"Teaches several BSc macro courses.",c:["PhD University of Milan"],m:""},
+{s:"gabriele-natale-deana",n:"Gabriele N. Deana",sur:"Deana",t:"l",role:"Lecturer · Economics",e:"gabriele.deana@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Economics Module 2 (Macroeconomics)",fit:"Teaches four classes of the BSc macro course.",c:["PhD Bocconi 2008; Lecturer since 2023"],m:""},
+{s:"michela-braga",n:"Michela Braga",sur:"Braga",t:"l",role:"Lecturer · Economics",e:"michela.braga@unibocconi.it",ra:0,ta:"BSc macroeconomics classes",course:"Macroeconomics",fit:"Teaches BSc macro classes.",c:["PhD Bocconi 2008; Lecturer since 2013"],m:""},
+{s:"anna-gibert-rivas",n:"Anna Gibert Rivas",sur:"Gibert Rivas",t:"l",role:"Lecturer · Economics",e:"anna.gibert@unibocconi.it",ra:0,ta:"",fit:"International finance and applied macro; currently on leave in Barcelona.",c:["PhD EUI 2017"],m:""}
+];
+
+const KEY="anna-ra-ta-v1";
+let votes={};try{votes=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(votes))}catch(e){}};
+let view="all";
+
+function mailto(p){
+  const role=p.course?`a research or teaching assistant for ${p.course}`:"a research or teaching assistant";
+  const body=`Dear Professor ${p.sur},\n\nI am a first-year student in the MSc in Economic and Social Sciences, after a BSc in Economics and Management at Bocconi. I am mainly interested in macroeconomics.\n\nI wanted to ask whether you might need ${role}, this year or next.\n\nI attach my CV. Thank you for your time.\n\nBest regards,\n`;
+  return `mailto:${p.e}?subject=${encodeURIComponent("Research / teaching assistant")}&body=${encodeURIComponent(body)}`;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ini=n=>n.split(" ").filter(w=>/^[A-ZÀ-Ý]/.test(w)).map(w=>w[0]).slice(0,2).join("");
+
+function card(p,i){
+  const T=TIERS[p.t]; const v=votes[p.s]||"";
+  const num=typeof p.t==="number"?`#${i}`:T.name;
+  const img=PH[p.s]?`<img loading="lazy" src="${PH[p.s]}" alt="" onerror="this.remove()">`:"";
+  return `<article class="card ${v}" data-s="${p.s}">
+   <div class="ph" style="background:${T.color}">${img||`<div class="ini">${ini(p.n)}</div>`}
+     <span class="rank" style="background:${T.color}">${num}</span>
+     <div class="nm"><h3>${esc(p.n)}</h3><div>${esc(p.role)}</div></div></div>
+   <div class="body">
+     <div class="chips">${p.ra?'<span class="chip ra">RA</span>':''}${p.ta?`<span class="chip ta">TA · ${esc(p.ta)}</span>`:''}</div>
+     <p class="fit">${esc(p.fit)}</p>
+     <ul>${p.c.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+     ${p.m?`<div class="more">${esc(p.m)}</div>`:""}
+     <div class="mail"><code>${p.e}</code><button class="mini" data-copy="${p.e}">Copy</button><a class="mini" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.unibocconi.it/en/faculty/${p.s}">Profile</a></div>
+   </div>
+   <div class="vote"><button class="b-yes" data-v="yes">Yes</button><button class="b-no" data-v="no">No</button></div>
+   <a class="write" href="${mailto(p)}">Write email</a>
+  </article>`;
+}
+
+function render(){
+  const f=document.getElementById("filters");
+  const n={all:P.length,yes:P.filter(p=>votes[p.s]==="yes").length,open:P.filter(p=>!votes[p.s]).length,no:P.filter(p=>votes[p.s]==="no").length};
+  f.innerHTML=[["all","All"],["yes","Yes"],["open","Not decided"],["no","No"]].map(([k,l])=>`<button class="f ${view===k?"on":""}" data-f="${k}">${l} · ${n[k]}</button>`).join("")+`<span class="count">${P.length} people</span>`;
+  const keep=p=>view==="all"||(view==="yes"&&votes[p.s]==="yes")||(view==="no"&&votes[p.s]==="no")||(view==="open"&&!votes[p.s]);
+  let html="",rank=0;
+  for(const t of [1,2,3,"c","l"]){
+    const list=P.filter(p=>p.t===t);
+    const items=list.map(p=>{if(typeof t==="number")rank++;return keep(p)?card(p,rank):""}).join("");
+    if(items) html+=`<div class="tier"><h2 style="color:${TIERS[t].color}">${TIERS[t].name}</h2><span>${TIERS[t].desc}</span></div><div class="grid">${items}</div>`;
+  }
+  document.getElementById("main").innerHTML=html||`<p class="sub">Nothing here yet.</p>`;
+  const yes=P.filter(p=>votes[p.s]==="yes");
+  const tray=document.getElementById("tray");
+  tray.classList.toggle("show",yes.length>0);
+  document.getElementById("trayN").textContent=`${yes.length} selected`;
+  document.getElementById("trayNames").textContent=yes.map(p=>p.sur).join(", ");
+}
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1400)}
+async function copy(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){prompt("Copy:",t)}}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f){view=b.dataset.f;render();return}
+  if(b.dataset.copy){copy(b.dataset.copy,"Email copied");return}
+  if(b.dataset.v){const s=b.closest(".card").dataset.s;votes[s]=votes[s]===b.dataset.v?undefined:b.dataset.v;if(!votes[s])delete votes[s];save();render();return}
+  if(b.id==="copyList"){copy(P.filter(p=>votes[p.s]==="yes").map(p=>`${p.n} – ${p.e}`).join("\n"),"List copied");return}
+  if(b.id==="copyMails"){copy(P.filter(p=>votes[p.s]==="yes").map(p=>p.e).join(", "),"Emails copied")}
+});
+render();
+</script>
+</body>
+</html>
